@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Arena Licht">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <title>Phoenix Contact Arena - Lichtsteuerung</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Grundriss-Bereich (80%) -->
+        <div class="arena">
+            <!-- Raum-Kacheln (Beispiel-Positionen) -->
+            <button class="room-tile" style="top: 20%; left: 15%;" data-room="1">
+                💡 Raum 1
+            </button>
+            <button class="room-tile" style="top: 25%; left: 45%;" data-room="2">
+                💡 Raum 2
+            </button>
+            <button class="room-tile" style="top: 50%; left: 30%;" data-room="3">
+                💡 Raum 3
+            </button>
+            <button class="room-tile" style="top: 65%; left: 60%;" data-room="4">
+                💡 Raum 4
+            </button>
+            <button class="room-tile" style="top: 70%; left: 20%;" data-room="5">
+                💡 Raum 5
+            </button>
+            <button class="room-tile" style="top: 40%; left: 70%;" data-room="6">
+                💡 Raum 6
+            </button>
+        </div>
+
+        <!-- Sidebar (20%) -->
+        <div class="sidebar">
+            <h1>🏟️ Arena Licht</h1>
+            
+            <!-- Spielfeld Dimmer -->
+            <div class="slider-group">
+                <label class="slider-label">⚽ Spielfeld</label>
+                <div class="slider-container">
+                    <div class="slider-progress" id="progress-spielfeld"></div>
+                    <input type="range" min="0" max="100" value="0" 
+                           class="slider" id="slider-spielfeld" 
+                           data-object-id="SPIELFELD-ID">
+                </div>
+                <span class="slider-value" id="value-spielfeld">0%</span>
+            </div>
+
+            <!-- Tribüne Dimmer -->
+            <div class="slider-group">
+                <label class="slider-label">🎭 Tribüne</label>
+                <div class="slider-container">
+                    <div class="slider-progress" id="progress-tribuene"></div>
+                    <input type="range" min="0" max="100" value="0" 
+                           class="slider" id="slider-tribuene" 
+                           data-object-id="TRIBUENE-ID">
+                </div>
+                <span class="slider-value" id="value-tribuene">0%</span>
+            </div>
+
+            <!-- Sonstige Leuchten -->
+            <div class="slider-group">
+                <label class="slider-label">💡 Sonstige</label>
+                <div class="slider-container">
+                    <div class="slider-progress" id="progress-sonstige"></div>
+                    <input type="range" min="0" max="100" value="0" 
+                           class="slider" id="slider-sonstige" 
+                           data-object-id="SONSTIGES-ID">
+                </div>
+                <span class="slider-value" id="value-sonstige">0%</span>
+            </div>
+
+            <!-- Status -->
+            <div class="status-bar">
+                <div class="connection-status" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Verbinde...</span>
+                </div>
+                <div class="update-status" id="updateStatus"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Lade...</p>
+    </div>
+
+    <!-- Settings Button -->
+    <button class="settings-btn" id="settingsBtn">⚙️</button>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <h3>⚙️ Einstellungen</h3>
+            <div class="form-group">
+                <label>Homeserver IP:</label>
+                <input type="text" id="hsIP" placeholder="192.168.1.100" value="192.168.1.100">
+            </div>
+            <div class="form-group">
+                <label>Benutzername:</label>
+                <input type="text" id="hsUser" placeholder="admin" value="admin">
+            </div>
+            <div class="form-group">
+                <label>Passwort:</label>
+                <input type="password" id="hsPass" placeholder="Passwort">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="saveSettings">💾 Speichern</button>
+                <button class="btn btn-secondary" id="cancelSettings">❌ Abbrechen</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
